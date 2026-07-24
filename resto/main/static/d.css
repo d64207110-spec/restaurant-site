@@ -1,0 +1,26 @@
+.profile-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:white;
+    color:#8B0000;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.profile-btn:hover{
+    transform:translateY(-2px);
+    background:#fff7f7;
+}
+
+.profile-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #8B0000;
+}

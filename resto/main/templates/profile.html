@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+        }
+
+        .header{
+            background:#800000;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        .profile{
+            width:800px;
+            max-width:95%;
+            margin:40px auto;
+            background:white;
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 10px 30px rgba(0,0,0,.2);
+        }
+
+        .top{
+            text-align:center;
+        }
+
+        .avatar{
+            width:170px;
+            height:170px;
+            border-radius:50%;
+            object-fit:cover;
+            border:6px solid #800000;
+        }
+
+        h1{
+            margin-top:15px;
+            color:#800000;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:15px;
+            padding:12px 22px;
+            background:#800000;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#a00000;
+        }
+
+        h2{
+            margin-top:40px;
+            color:#800000;
+        }
+
+        .review{
+            background:#fafafa;
+            border-left:5px solid #800000;
+            padding:15px;
+            margin-top:15px;
+            border-radius:10px;
+        }
+
+        .date{
+            color:gray;
+            font-size:13px;
+            margin-top:8px;
+        }
+
+        .buttons{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .logout{
+            background:#e53935;
+        }
+
+        .logout:hover{
+            background:#c62828;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="header">
+    👤 Личный кабинет
+</div>
+
+<div class="profile">
+
+    <div class="top">
+
+        <img src="{{ request.user.profile.avatar.url }}"
+             class="avatar">
+
+        <h1>{{ request.user.username }}</h1>
+
+        <a href="{% url 'edit_profile' %}" class="btn">
+            📷 Изменить фотографию
+        </a>
+
+    </div>
+
+    <h2>📝 Мои отзывы</h2>
+
+    {% for review in reviews %}
+
+        <div class="review">
+
+            <b>Товар №{{ review.tovar_id }}</b>
+
+            <p style="margin-top:10px;">
+                {{ review.text }}
+            </p>
+
+            <div class="date">
+                {{ review.created_at }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p style="margin-top:20px;">
+            У вас пока нет отзывов.
+        </p>
+
+    {% endfor %}
+
+    <div class="buttons">
+
+        <a href="{% url 'home' %}" class="btn">
+            🍕 На главную
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn logout">
+            🚪 Выйти
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
